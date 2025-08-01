@@ -1,0 +1,37 @@
+package com.example.kotlindersleri.nesne_tabanli_programlama
+
+data class Araba( var renk: String,var hiz: Int,var calisiyorMu: Boolean) {
+
+    init {// bir classtan nesne oluşturdugumz zaman calısan fonksiyon
+        println("***********Constructor çalıştı******")
+    }
+
+    fun calistir(){// side effect: fonksiyon ile sınıfın özelliklerini değiştirebilme
+        calisiyorMu = true
+        hiz=5
+    }
+
+    fun  durdur(){
+        calisiyorMu = false
+        hiz=0
+    }
+
+    fun hizlan(kacKm: Int){
+        hiz+=kacKm//hiz=hiz+kacKm
+    }
+    fun yavasla(kacKm: Int){
+        hiz-=kacKm//hiz=hiz+kacKm
+    }
+
+
+
+    fun bilgiAl(){
+        println("---------------")
+        println("Renk : ${renk}")
+        println("Hız : ${hiz}")
+        println("Çalısıyor mu : ${calisiyorMu}")
+    }
+    // this veya self (swift) : bukundugunuz sınıfı
+    // super : kalıtım varsa üst sınıfı temsil eder
+
+}
